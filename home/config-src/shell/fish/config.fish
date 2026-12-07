@@ -336,7 +336,7 @@ end
 # --------------------------------------------------------------
 set -gx HOMEBREW_NO_AUTO_UPDATE 1
 # nvim everywhere a tool asks for an editor: Claude Code / omp Ctrl+G
-# (edit the prompt in $EDITOR), Zellij's Ctrl+a [ e (scrollback),
+# (edit the prompt in $EDITOR), Zellij's backtick [ e (scrollback),
 # git commit messages, `fish`'s Alt+e, gh, ... Zed stays one `zed .` away.
 set -gx EDITOR nvim
 set -gx VISUAL nvim

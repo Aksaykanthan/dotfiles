@@ -24,7 +24,7 @@ brew "git-delta"         # `delta`: syntax-highlighted git diffs (core.pager, la
 brew "herdr"             # agent multiplexer TUI for terminal
 brew "macfetch"          # neofetch-style system summary, shown at login (see fish_greeting)
 brew "neovim"
-# LazyVim external tools (see `:checkhealth lazyvim snacks`)
+# Neovim tooling (see `:checkhealth astronvim snacks`)
 brew "ast-grep"          # structural search/replace for grug-far
 brew "fd"                # file finder for Snacks picker/explorer
 brew "ghostscript"       # `gs`: PDF rendering in Snacks image

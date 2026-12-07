@@ -49,13 +49,11 @@ env = PATH=/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/us
 
 # ========== Keybindings ==========
 
-# Option acts as Alt, so Zellij's Alt+h/j/k/l/n/w/z/... shortcuts and the
-# Alt shortcuts in fish/Claude Code/readline actually reach them (otherwise
-# Option+h types "˙"). Option+Left/Right stay word jumps: Ghostty's own
-# defaults send them as ESC b / ESC f, which Zellij binds to nothing.
+# Send Option shortcuts to Zellij as Alt. Use distinct arrow sequences
+# for shell word jumps so Option+Right never looks like Option+F (hints).
 macos-option-as-alt = true
-keybind = alt+arrow_left=esc:b
-keybind = alt+arrow_right=esc:f
+keybind = alt+arrow_left=csi:1;3D
+keybind = alt+arrow_right=csi:1;3C
 
 # Vim mode: Alt+V enters a modal key table for scrollback navigation
 # and search, styled after Vim's normal-mode motions. Ghostty has no

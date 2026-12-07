@@ -1,6 +1,6 @@
 // Zellij v0.45.1 default swap layouts, with the stock tab-bar/status-bar
 // template swapped for the zjstatus bar on top (see the "zjstatus" alias in
-// config.kdl). Cycle with Alt+[ / Alt+] or Ctrl+a Space.
+// config.kdl). Cycle with Alt+[ / Alt+] or backtick then Space.
 tab_template name="ui" {
     pane size=1 borderless=true {
         plugin location="zjstatus"

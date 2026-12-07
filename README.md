@@ -18,11 +18,11 @@ My personal macOS configuration, managed with [chezmoi](https://chezmoi.io).
   text field, except Ghostty and Zed which do their own; Ghostty draws an
   animated starfield shader behind the text
 - television: the community cable channels (git, docker, k8s, gh, brew,
-  ...) plus a `zellij-sessions` channel; `tv channels`, or Ctrl+a t in Zellij
+  ...) plus a `zellij-sessions` channel; `tv channels`, or backtick then `t` in Zellij
 - Wallpapers: a pinned Catppuccin set fetched into
   `~/Pictures/Wallpapers/catppuccin` by a one-time hook; `wall`, `wall
   random`, `wall <name>`, `wall ls` switch between them
-- Editors: LazyVim (Catppuccin, transparent), Zed, VS Code settings and extensions
+- Editors: AstroNvim (Catppuccin Mocha, transparent), Zed, VS Code settings and extensions
 - CLI: git (diffs through delta, Catppuccin), lazygit, gh, gh-dash, btop, k9s, atuin, carapace, television (`tv`), worktrunk (`wt`), zoxide, ripgrep, bat, macfetch
 - AI tools: Claude, Codex, Oh My Pi (`omp`, installed globally via `bun install
   -g @oh-my-pi/pi-coding-agent`; its `config.yml` and MCP server registry
@@ -40,10 +40,10 @@ Most managed configuration files are symlinks into
 `home/config-src/`. Edit either the live file (for example `~/.config/fish/config.fish`) or its
 source file; the change is live immediately.
 
-`~/.config/nvim` is a symlink to `home/config-src/editors/nvim`, a LazyVim
-config: extras are listed in `lazyvim.json`, overrides live in
+`~/.config/nvim` is a symlink to `home/config-src/editors/nvim`.
+AstroCommunity packs live in `lua/community.lua`, local overrides live in
 `lua/plugins/`, and `lazy-lock.json` pins plugin versions. `:Lazy update`
-rewrites the lock file in place; commit it with the rest.
+rewrites the lock file in place.
 
 ## Layout
 
@@ -59,10 +59,14 @@ home/
 ## Zellij
 
 `config-src/terminal/zellij/` holds the config, a `devops` layout with a
-zjstatus bar on top (session · tabs · mode · git branch · dir · clock),
+zjstatus header (session and mode on the left, numbered tabs in the center,
+and Git branch, directory, and clock on the right),
 its swap layouts, and the `devops-mocha` theme (Catppuccin Mocha with a
-mauve active-pane frame). Plugins are pinned release URLs that Zellij
-downloads on first use: zjstatus, zellij-autolock, zsm, room, forgot.
+mauve active-pane frame). Zellij downloads zjstatus, zellij-autolock, zsm,
+room, and forgot from pinned releases. The bundled
+[zellij-hints](https://github.com/viktomas/zellij-hints/tree/d7ce447b4840da092aba817e48b8b62974e933ea)
+WASM was built with `cargo build --locked --release --target wasm32-wasip1`.
+Zellij prompts for plugin permissions on first use.
 
 Keys (stock bindings are cleared):
 
@@ -70,16 +74,19 @@ Keys (stock bindings are cleared):
 | :- | :- |
 | `Alt h/j/k/l` | move focus (h/l cross into the next tab) — works everywhere, even inside nvim/Claude |
 | `Alt n` · `Alt w` · `Alt e` · `Alt z` | new pane · toggle floating · float/embed · fullscreen |
-| `Alt 1-9` · `Alt [ ]` · `Alt = -` | go to tab · swap layout · resize |
+| `Option+1` through `Option+9` | jump directly to the numbered tab |
+| `Alt [ ]` · `Alt = -` | swap layout · resize |
 | `Alt s` · `Alt o` · `Alt g` · `Alt ?` | all sessions (built-in manager) · new session from a zoxide folder (zsm) · fuzzy tab picker (room) · key cheat sheet |
 | `Alt .` · `Alt Shift .` | toggle lock by hand · toggle autolock |
-| `Ctrl a` then `\|` `-` `c` `,` `n` `b` `x` `z` `p` `r` `m` `[` `/` `s` `d` | tmux-style prefix: split right/down, new/rename/next/prev tab, close, zoom, floating, resize/move/scroll/search mode, sessions, detach |
+| `Option+F` or backtick then `f` | show URL and file path hints in the focused pane |
+| Backtick then `r` or `,` | rename the active tab |
+| Backtick then `F` or `R` | toggle pane frames or enter resize mode |
+| Backtick then `\|` `-` `c` `n` `b` `x` `z` `p` `m` `[` `/` `s` `d` | split right/down, new/next/previous tab, close pane, zoom, float, move, scroll, search, sessions, detach |
 
-autolock switches Zellij to Locked whenever the focused pane runs anything
-but the shell, so Ctrl keys reach nvim, fzf, Claude Code, omp, k9s, ...
-untouched; only `Alt` keys and the `Ctrl+a` prefix stay with Zellij
-(`Ctrl+a Ctrl+a` sends a literal Ctrl+a to the pane). Option+Left/Right are left to
-the shell as word jumps.
+Autolock lets Ctrl keys reach nvim, fzf, Claude Code, and other foreground
+programs while Zellij is locked. The Option shortcuts and backtick prefix
+still work. Press backtick twice to type a literal backtick.
+Option+Left/Right jump by word in the shell.
 
 ## Personal settings
 
@@ -186,7 +193,7 @@ chezmoi apply --exclude=scripts
 chezmoi apply
 ```
 
-The full apply installs Homebrew packages, syncs LazyVim plugins, installs VS
+The full apply installs Homebrew packages, syncs AstroNvim plugins, installs VS
 Code extensions, enables the sleepwatcher service, and applies safe macOS
 defaults.
 

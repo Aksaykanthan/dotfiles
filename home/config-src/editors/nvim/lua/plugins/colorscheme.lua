@@ -5,15 +5,17 @@ return {
   {
     "catppuccin/nvim",
     name = "catppuccin",
+    lazy = true,
     opts = {
       flavour = "mocha",
       transparent_background = true,
       float = { transparent = true, solid = false },
       term_colors = true,
+      integrations = { heirline = true, neotree = true, snacks = { enabled = true } },
     },
   },
   {
-    "LazyVim/LazyVim",
+    "AstroNvim/astroui",
     -- "catppuccin-mocha", not "catppuccin": Neovim 0.12 ships its own
     -- runtime colors/catppuccin.vim, which shadows the plugin and ignores
     -- transparent_background.

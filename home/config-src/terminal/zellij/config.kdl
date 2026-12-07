@@ -1,22 +1,21 @@
 // Zellij terminal multiplexer, styled after DevOps Toolbox (omerxx/dotfiles):
 // Catppuccin Mocha, status bar on top (zjstatus), mauve active-pane border,
-// a tmux-style Ctrl+a prefix, and vim motions everywhere.
+// a backtick prefix, and vim motions everywhere.
 //
 // Key model (clear-defaults: nothing here comes from Zellij's stock set):
 //   * Alt+<key>     works in EVERY mode, even while locked inside nvim/claude.
-//   * Ctrl+a <key>  the "prefix" (tmux mode) - everywhere, like tmux.
+//   * ` <key>       the prefix (tmux mode), even when locked.
 //   * autolock      flips Zellij to Locked whenever anything but the shell is
 //                   in the focused pane, so Ctrl keys reach nvim, fzf,
 //                   Claude Code, omp, k9s, ... untouched.
-// Option+Left/Right deliberately bind nothing: Ghostty sends them as ESC b /
-// ESC f (word jumps), which stock Zellij read as Alt+f = toggle floating pane.
+// Option+Left/Right pass through for word jumps.
 // Alt+? opens a cheat sheet of everything below.
 
 theme "devops-mocha"
 default_layout "devops"
 // Absolute path: Ghostty launched from the Dock has no /opt/homebrew/bin on PATH.
 default_shell "/opt/homebrew/bin/fish"
-// Ctrl+s e opens the scrollback here.
+// Backtick, [ and then e open the scrollback here.
 scrollback_editor "/opt/homebrew/bin/nvim"
 
 // No first-run noise.
@@ -55,23 +54,21 @@ plugins {
         cwd "/"
     }
 
-    // Top bar, modeled on omerxx's catppuccin-tmux setup: session pill on
-    // the left, tabs as "name | number" pills, mode + git + dir + clock on
-    // the right. No bg on the gaps, so Ghostty's blur shows through.
+    // Center the numbered tabs and keep them visible on narrow windows.
     zjstatus location="https://github.com/dj95/zjstatus/releases/download/v0.25.0/zjstatus.wasm" {
-        format_left   "#[bg=#cba6f7,fg=#11111b,bold]  #[bg=#313244,fg=#cdd6f4,bold] {session} #[default] {tabs}"
-        format_center ""
-        format_right  "{mode}{command_git}#[bg=#f5c2e7,fg=#11111b]  #[bg=#313244,fg=#cdd6f4] {command_dir} #[bg=#89b4fa,fg=#11111b] 󰥔 #[bg=#313244,fg=#cdd6f4]{datetime}"
+        format_left   "#[fg=#cba6f7,bold] 󰆍 {session} #[default] {mode}"
+        format_center "{tabs}"
+        format_right  "{command_git}{command_dir}#[fg=#89b4fa]{datetime}"
         format_space  ""
         format_hide_on_overlength "true"
-        format_precedence "lrc"
+        format_precedence "clr"
 
         border_enabled "false"
         hide_frame_for_single_pane "true"
 
         mode_normal       ""
         mode_locked       "#[bg=#6c7086,fg=#11111b,bold]  LOCKED #[default] "
-        mode_tmux         "#[bg=#f38ba8,fg=#11111b,bold]  PREFIX #[default] "
+        mode_tmux         "#[bg=#f38ba8,fg=#11111b,bold]  ` PREFIX #[default] "
         mode_resize       "#[bg=#f9e2af,fg=#11111b,bold] 󰩨 RESIZE #[default] "
         mode_move         "#[bg=#fab387,fg=#11111b,bold] 󰆾 MOVE #[default] "
         mode_scroll       "#[bg=#89dceb,fg=#11111b,bold] 󰮾 SCROLL #[default] "
@@ -84,12 +81,14 @@ plugins {
         mode_tab          "#[bg=#f38ba8,fg=#11111b,bold] 󰓩 TAB #[default] "
         mode_prompt       "#[bg=#f38ba8,fg=#11111b,bold] PROMPT #[default] "
 
-        tab_normal              "#[bg=#313244,fg=#cdd6f4] {name} #[bg=#89b4fa,fg=#11111b,bold] {index} #[default] "
-        tab_normal_fullscreen   "#[bg=#313244,fg=#cdd6f4] {name} 󰊓 #[bg=#89b4fa,fg=#11111b,bold] {index} #[default] "
-        tab_active              "#[bg=#45475a,fg=#cdd6f4,bold] {name}{floating_indicator}{sync_indicator} #[bg=#fab387,fg=#11111b,bold] {index} #[default] "
-        tab_active_fullscreen   "#[bg=#45475a,fg=#cdd6f4,bold] {name}{fullscreen_indicator} #[bg=#fab387,fg=#11111b,bold] {index} #[default] "
-        tab_active_sync         "#[bg=#45475a,fg=#cdd6f4,bold] {name}{sync_indicator} #[bg=#fab387,fg=#11111b,bold] {index} #[default] "
-        tab_rename              "#[bg=#45475a,fg=#a6e3a1,bold] {name} #[bg=#a6e3a1,fg=#11111b,bold] {index} #[default] "
+        tab_normal              "#[fg=#a6adc8] {index} {name}{floating_indicator} #[default]"
+        tab_normal_fullscreen   "#[fg=#a6adc8] {index} {name}{fullscreen_indicator} #[default]"
+        tab_normal_sync         "#[fg=#a6adc8] {index} {name}{sync_indicator} #[default]"
+        tab_active              "#[bg=#cba6f7,fg=#11111b,bold] {index} {name}{floating_indicator} #[default]"
+        tab_active_fullscreen   "#[bg=#cba6f7,fg=#11111b,bold] {index} {name}{fullscreen_indicator} #[default]"
+        tab_active_sync         "#[bg=#cba6f7,fg=#11111b,bold] {index} {name}{sync_indicator} #[default]"
+        tab_rename              "#[bg=#a6e3a1,fg=#11111b,bold] {index} {name}▏ #[default]"
+        tab_separator           " "
         tab_fullscreen_indicator " 󰊓"
         tab_floating_indicator   " 󰉈"
         tab_sync_indicator       " 󰓦"
@@ -98,20 +97,20 @@ plugins {
         tab_truncate_end_format   "#[fg=#6c7086] … +{count} "
 
         command_git_command     "git rev-parse --abbrev-ref HEAD"
-        command_git_format      "#[bg=#a6e3a1,fg=#11111b]  #[bg=#313244,fg=#cdd6f4] {stdout} #[default] "
+        command_git_format      "#[fg=#a6e3a1]  {stdout}  #[default]"
         command_git_interval    "3"
         command_git_rendermode  "static"
         command_git_cwd         "{focused_pane_cwd}"
         command_git_hideonemptystdout "true"
 
         command_dir_command     "bash -c 'basename \"$PWD\"'"
-        command_dir_format      "{stdout}"
+        command_dir_format      "#[fg=#a6adc8] {stdout}  #[default]"
         command_dir_interval    "1"
         command_dir_rendermode  "static"
         command_dir_cwd         "{focused_pane_cwd}"
 
         datetime          " {format} "
-        datetime_format   "%a %d %b %H:%M"
+        datetime_format   "%H:%M"
         datetime_timezone "Asia/Kolkata"
     }
 
@@ -154,9 +153,9 @@ keybinds clear-defaults=true {
         bind "Alt 7" { GoToTab 7; }
         bind "Alt 8" { GoToTab 8; }
         bind "Alt 9" { GoToTab 9; }
-        // Extract and copy matches from the focused pane.
-        bind "Alt x" {
-            LaunchOrFocusPlugin "file:/Users/aksaykanthan/.config/zellij/plugins/zextract.wasm" {
+        // Label URLs and paths in the focused pane.
+        bind "Alt f" {
+            LaunchOrFocusPlugin "file:~/.config/zellij/plugins/zellij-hints.wasm" {
                 floating true
                 move_to_focused_tab true
             }
@@ -214,17 +213,17 @@ keybinds clear-defaults=true {
         }
     }
     // The prefix works even while autolock has locked Zellij for nvim,
-    // Claude Code, omp, ... (Ctrl+a Ctrl+a sends a literal ^A to the pane).
+    // Claude Code and omp. Press it twice to send a literal backtick.
     shared_except "tmux" {
-        bind "Ctrl a" { SwitchToMode "Tmux"; }
+        bind "`" { SwitchToMode "Tmux"; }
     }
     shared_except "normal" "locked" "entersearch" "renametab" "renamepane" {
         bind "Esc" "Enter" { SwitchToMode "Normal"; }
     }
 
-    // ---- Ctrl+a prefix ----------------------------------------------------
+    // ---- Backtick prefix ----------------------------------------------------
     tmux {
-        bind "Ctrl a" { Write 1; SwitchToMode "Normal"; }   // literal ^A
+        bind "`" { WriteChars "`"; SwitchToMode "Normal"; }
         // panes
         bind "|" "%" { NewPane "Right"; SwitchToMode "Normal"; }
         bind "-" "\"" { NewPane "Down"; SwitchToMode "Normal"; }
@@ -237,12 +236,12 @@ keybinds clear-defaults=true {
         bind "z" { ToggleFocusFullscreen; SwitchToMode "Normal"; }
         bind "p" { ToggleFloatingPanes; SwitchToMode "Normal"; }
         bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "Normal"; }
-        bind "f" { TogglePaneFrames; SwitchToMode "Normal"; }
+        bind "F" { TogglePaneFrames; SwitchToMode "Normal"; }
         bind "P" { SwitchToMode "RenamePane"; PaneNameInput 0; }
         bind "Space" { NextSwapLayout; }
         // tabs
         bind "c" { NewTab; SwitchToMode "Normal"; }
-        bind "," { SwitchToMode "RenameTab"; TabNameInput 0; }
+        bind "r" "," { SwitchToMode "RenameTab"; TabNameInput 0; }
         bind "n" { GoToNextTab; SwitchToMode "Normal"; }
         bind "b" { GoToPreviousTab; SwitchToMode "Normal"; }
         bind "Tab" { ToggleTab; SwitchToMode "Normal"; }
@@ -261,11 +260,18 @@ keybinds clear-defaults=true {
         bind "8" { GoToTab 8; SwitchToMode "Normal"; }
         bind "9" { GoToTab 9; SwitchToMode "Normal"; }
         // sub-modes
-        bind "r" { SwitchToMode "Resize"; }
+        bind "R" { SwitchToMode "Resize"; }
         bind "m" { SwitchToMode "Move"; }
         bind "[" "v" { SwitchToMode "Scroll"; }
         bind "/" { SwitchToMode "EnterSearch"; SearchInput 0; }
         // sessions + plugins
+        bind "f" {
+            SwitchToMode "Normal"
+            LaunchOrFocusPlugin "file:~/.config/zellij/plugins/zellij-hints.wasm" {
+                floating true
+                move_to_focused_tab true
+            }
+        }
         bind "s" {
             LaunchOrFocusPlugin "https://github.com/liam-mackie/zsm/releases/download/v0.5.0/zsm.wasm" {
                     floating true
